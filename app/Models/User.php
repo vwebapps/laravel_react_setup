@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Facades\DB;
+
+#[Fillable([
+    'reg_no',
+    'base_role', 
+    'first_name', 
+    'last_name', 
+    'email', 
+    'phone', 
+    'gender', 
+    'dob',
+    'profile_image',
+    'password',
+    'remember_token',
+    'is_active', 
+    'created_at', 
+    'created_by', 
+    'updated_at', 
+    'updated_by', 
+    'deleted_at', 
+    'deleted_by' 
+])]
+#[Hidden(['password', 'remember_token'])]
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+        ];
+    }
+}

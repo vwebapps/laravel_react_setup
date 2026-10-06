@@ -1,0 +1,23 @@
+export default [
+    "B.A.",
+    "B.Com.",
+    "B.Sc.",
+    "B.B.A.",
+    "B.C.A.",
+    "B.Tech.",
+    "B.Ed.",
+    "B.Pharm.",
+    "B.Sc. Nursing",
+    "B.A. LL.B.",
+    "B.Com. LL.B.",
+    "LL.B.",
+    "M.A.",
+    "M.Com.",
+    "M.Sc.",
+    "M.B.A.",
+    "M.C.A.",
+    "M.Tech.",
+    "M.Ed.",
+    "PGDCA",
+    "DCA"
+];

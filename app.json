@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "b45ddb46-5bc2-492d-b5c4-b6cd1bc9119b"
+      }
+    },
+    "android": {
+      "package": "com.virajapps.api"
+    }
+  }
+}

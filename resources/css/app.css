@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+@theme inline {
+    --font-heading: 'Outfit', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --color-brand-dark: var(--brand-dark);
+    --color-brand-mid: var(--brand-mid);
+    --color-brand-light: var(--brand-light);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-muted: var(--success-muted);
+    --color-success-border: var(--success-border);
+    --color-accent-light: var(--accent-light);
+    --color-accent-muted: var(--accent-muted);
+    --color-accent-border: var(--accent-border);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Brand palette — change colors only here */
+    --brand-dark: #0F1E4A;
+    --brand-mid: #1E3A8A;
+    --primary: #244677;
+    --brand-light: #3B6EBB;
+
+    --accent: #D97706;
+    --accent-light: #FBBF24;
+    --accent-muted: #FFFBEB;
+    --accent-border: #FCD34D;
+    --accent-foreground: #92400E;
+
+    --success: #059669;
+    --success-foreground: #047857;
+    --success-muted: #ECFDF5;
+    --success-border: #A7F3D0;
+
+    /* Semantic tokens */
+    --background: #F8FAFC;
+    --foreground: #0F172A;
+    --card: #FFFFFF;
+    --card-foreground: #0F172A;
+    --popover: #FFFFFF;
+    --popover-foreground: #0F172A;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E8EDF5;
+    --secondary-foreground: #244677;
+    --muted: #F1F5F9;
+    --muted-foreground: #64748B;
+    --destructive: #DC2626;
+    --border: #E2E8F0;
+    --input: #E2E8F0;
+    --ring: #3B6EBB;
+    --radius: 0.625rem;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    html {
+        @apply font-sans;
+    }
+
+    input:focus,
+    input:focus-visible,
+    textarea:focus,
+    textarea:focus-visible {
+        outline: none;
+    }
+
+    /* Chrome autofill: no blue/navy fill after blur (persists while autofilled) */
+    [data-slot="input-group"] .input-group-control:-webkit-autofill,
+    [data-slot="input-group"] .input-group-control:-webkit-autofill:hover,
+    [data-slot="input-group"] .input-group-control:-webkit-autofill:focus,
+    [data-slot="input-group"] .input-group-control:-webkit-autofill:active {
+        /* Inset fill stays inside clipped rounded group — avoid square bleed on corners */
+        -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+        box-shadow: 0 0 0 1000px var(--card) inset !important;
+        -webkit-text-fill-color: var(--foreground) !important;
+        caret-color: var(--foreground);
+        background-clip: padding-box !important;
+        transition: background-color 99999s ease-out;
+    }
+}
+
